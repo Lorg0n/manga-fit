@@ -1,3 +1,4 @@
+import { Power } from 'lucide-react';
 import type { Preset } from '@/utils/types';
 import { SiteIcon, type Icons } from './SiteIcon';
 
@@ -18,7 +19,7 @@ interface Props {
 
 export function PresetCard({ preset, icons, matches, onEditClick, onTogglePreset }: Props) {
   return <div className={`preset-card ${!preset.enabled ? 'off' : matches ? 'current' : ''}`}>
-    <button className="preset-info" onClick={() => onEditClick(preset)}>
+    <button className="preset-info" aria-current={matches && preset.enabled ? "true" : undefined} onClick={() => onEditClick(preset)}>
       <SiteIcon preset={preset} icons={icons} />
       <span className="identity">
         <span className="preset-name" title={preset.name}>{preset.name}</span>
@@ -26,6 +27,15 @@ export function PresetCard({ preset, icons, matches, onEditClick, onTogglePreset
       </span>
       <span className="scale">{preset.width}%</span>
     </button>
-    <Toggle preset={preset} change={() => onTogglePreset(preset.id)} />
+    <button
+      className="preset-power"
+      role="switch"
+      aria-checked={preset.enabled}
+      aria-label={`Enable ${preset.name}`}
+      title={preset.enabled ? 'Disable preset' : 'Enable preset'}
+      onClick={() => onTogglePreset(preset.id)}
+    >
+      <Power size={16} aria-hidden="true" />
+    </button>
   </div>;
 }
