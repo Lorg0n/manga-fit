@@ -18,10 +18,11 @@ export function doesUrlMatch(urlStr: string, pattern: string): boolean {
 }
 
 function getClosestCommonAncestor(elements: HTMLElement[]): HTMLElement {
-  if (elements.length === 0) return document.body;
-  if (elements.length === 1) return elements[0].parentElement || document.body;
+  const [first] = elements;
+  if (!first) return document.body;
+  if (elements.length === 1) return first.parentElement || document.body;
 
-  let ancestor: HTMLElement | null = elements[0].parentElement;
+  let ancestor: HTMLElement | null = first.parentElement;
 
   while (ancestor) {
     const currentAncestor = ancestor;
@@ -81,13 +82,13 @@ function findGenericParent(el: HTMLElement): HTMLElement {
 }
 
 export function generateGenericSelector(elements: HTMLElement[]): string {
-  if (elements.length === 0) return '';
-
   // Map elements to their designated structural layout wrappers
   const targets = elements.map(findGenericParent);
+  const [first] = targets;
+  if (!first) return '';
 
   if (targets.length === 1) {
-    let sel = finder(targets[0]);
+    let sel = finder(first);
     sel = sel.replace(/:nth-child\([^)]+\)/g, '');
     sel = sel.replace(/:nth-of-type\([^)]+\)/g, '');
     return sel;
@@ -96,7 +97,7 @@ export function generateGenericSelector(elements: HTMLElement[]): string {
   const ancestor = getClosestCommonAncestor(targets);
   const ancestorSelector = finder(ancestor);
   
-  const targetTagName = targets[0].tagName.toLowerCase();
+  const targetTagName = first.tagName.toLowerCase();
   const areAllDirectChildren = targets.every(el => el.parentElement === ancestor);
   if (areAllDirectChildren) {
     return `${ancestorSelector} > ${targetTagName}`;

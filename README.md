@@ -1,11 +1,11 @@
 # MangaFit
 
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Browser Support](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox-orange.svg)
+![Browser Support](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox%20%7C%20Firefox%20Android-blue.svg)
 
 MangaFit is a highly customisable browser extension built using [WXT](https://wxt.dev/) and React. It is designed to scale and fit images, comic panels, or webtoon layouts on any website. With an interactive element picker, live previewing, and wildcard URL pattern support, you can easily control how visual content renders in your browser.
 
-![MangaFit Preview](docs/preview.png)
+On desktop, click a panel to select it or hold Ctrl/Command to add several. In Firefox for Android, open MangaFit from the browser's Extensions menu, choose **Pick on page**, tap the panels you want, and select **Apply**. Reopen MangaFit to edit the preset. The **Settings** menu lets you follow the system appearance or choose a light or dark theme.
 
 ## Getting Started (for Developers)
 
@@ -83,6 +83,10 @@ If you built the extension manually using `pnpm build` or are exploring the deve
 2.  Click the **Load Temporary Add-on...** button.
 3.  Navigate to your project directory and locate the `.output/firefox-mv2` folder.
 4.  Select the `manifest.json` file inside that folder.
+
+### Firefox for Android
+
+The Firefox package also declares compatibility with Firefox for Android 120 and later. Use the same Firefox ZIP for desktop and Android when submitting an update to AMO.
 
 ---
 

@@ -1,13 +1,11 @@
 :root {
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
+  font: 14px/1.45 system-ui, sans-serif;
+  color-scheme: light dark;
 }
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 360px;
-  height: 480px;
-  overflow: hidden;
-  background-color: #121212;
-}
+* { box-sizing: border-box; }
+html, body, #root { max-inline-size: 100%; }
+body { margin: 0; }
+body:not([data-platform="android"]) { inline-size: 390px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
